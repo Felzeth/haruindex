@@ -1,4 +1,4 @@
-# Haru Team
+# Haru Page
 
 The official Haru Team entry point for projects and members. It is a fast, responsive React landing page with a blurred local background, subtle entrance animations, and dedicated project and member profile routes.
 
@@ -11,4 +11,4 @@ The official Haru Team entry point for projects and members. It is a fast, respo
 
 ### P.S.
 
-It's super duper cool for my inspective.
+It's super duper cool for me personally.
