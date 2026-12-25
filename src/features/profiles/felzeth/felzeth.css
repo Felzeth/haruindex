@@ -220,12 +220,10 @@
 
 .felzeth-profile .miwa-meta {
   margin-top: 12px !important;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
   font-family: var(--mono);
   font-size: 12px;
+  line-height: 1.8;
+  text-align: center;
   color: var(--faint) !important;
 }
 
@@ -235,8 +233,11 @@
 }
 
 .felzeth-profile .pulse {
+  display: inline-block;
   width: 7px;
   height: 7px;
+  margin-right: 6px;
+  vertical-align: middle;
   border-radius: 50%;
   background: #6ee7a8;
   box-shadow: 0 0 0 0 rgba(110, 231, 168, 0.5);
@@ -393,6 +394,27 @@
   font-weight: 700;
   font-size: clamp(34px, 5vw, 54px);
   letter-spacing: -0.03em;
+}
+
+.felzeth-profile .about-lede {
+  margin: 18px 0 0;
+  max-width: 620px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.felzeth-profile .stack {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.felzeth-profile .stack .chip {
+  color: var(--muted);
 }
 
 /* ---------- setup grid ---------- */

@@ -1,24 +1,12 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import {
   Monitor, Keyboard, Mouse,
   Headphones, Terminal, Laptop, Type, Music, Flower2,
   Mail, AtSign, MapPin, NotebookPen, ArrowUp, ArrowLeft,
 } from "lucide-react";
-import { NavLink } from "../../components/Navbar";
+import { SiteHeader } from "../../../components/layout/SiteHeader";
+import { Reveal } from "../../../components/ui/Reveal";
 import "./felzeth.css";
-
-/* ---------------- haru nav ---------------- */
-function HaruBackNav() {
-  return (
-    <header className="fixed inset-x-0 top-0 z-20 px-4 pt-4 sm:px-6">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-white/10 bg-zinc-950/50 px-4 py-3 shadow-2xl shadow-black/10 backdrop-blur-xl sm:px-5">
-        <a className="min-h-10 content-center text-sm font-semibold tracking-tight" href="/">haru<span className="text-white/45">.team</span></a>
-
-      <NavLink active href="/members">Members</NavLink>
-      </nav>
-    </header>
-  );
-}
 
 function Github({ size = 16 }: { size?: number }) {
   return (
@@ -36,26 +24,6 @@ const reducedMotion = () =>
 
 /* ---------------- tiny building blocks ---------------- */
 
-function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (reducedMotion()) { el.classList.add("in"); return; }
-    const io = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { el.classList.add("in"); io.disconnect(); } },
-      { threshold: 0.12 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return (
-    <div ref={ref} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>
-      {children}
-    </div>
-  );
-}
-
 function useParisTime() {
   const [time, setTime] = useState("--:--");
   useEffect(() => {
@@ -69,6 +37,15 @@ function useParisTime() {
 }
 
 /* ---------------- data ---------------- */
+
+const STACK = [
+  "TypeScript",
+  "React",
+  "Vite",
+  "Tailwind CSS",
+  "Node.js",
+  "Git",
+];
 
 const SETUP = [
   { icon: Laptop, label: "machine", value: "Acer Nitro 5" },
@@ -97,7 +74,7 @@ function FelzethHome({ onNavigate }: { onNavigate: (p: Page) => void }) {
     <>
       <header className="hero">
         <div className="avatar-wrap">
-          <img src="/images/izumi-miyamura-anime-profile-3uvm1r016vm9dkg4.jpg" alt="anime portrait of felzeth" />
+          <img src="/images/felzeth.jpg" alt="anime portrait of felzeth" />
         </div>
         <h1>Hi! I'm Felzeth <span className="smile">:)</span></h1>
         <p className="sub">
@@ -121,6 +98,25 @@ function FelzethHome({ onNavigate }: { onNavigate: (p: Page) => void }) {
           </div>
         </Reveal>
       </header>
+
+      <section id="about" className="section">
+        <div className="container">
+          <Reveal>
+            <p className="kicker">00 — about me</p>
+            <h2>About</h2>
+            <p className="about-lede">
+              I'm Felzeth, the founder of Haru Team, and I live in place that have enough internet, food, and electricity for me. I build small tools
+              that make daily life a little easier. And most of the tools are built for myself. I learn by breaking things, fixing them,
+              and asking too many questions. I know what the code does, even when I don't write it myself.
+            </p>
+            <ul aria-label="Tech stack" className="stack">
+              {STACK.map((tech) => (
+                <li className="chip" key={tech}>{tech}</li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </section>
 
       <section id="setup" className="section">
         <div className="container">
@@ -212,9 +208,9 @@ export default function FelzethProfile() {
 
   return (
     <div className="felzeth-profile">
-      <HaruBackNav />
-      <div className="bg-scene" aria-hidden="false">
-        <img src="https://i.8upload.com/image/497f337abed3a931/bg-blossom.jpg" alt="" />
+      <SiteHeader active="members" />
+      <div className="bg-scene" aria-hidden="true">
+        <img src="/images/bg-blossom.jpg" alt="" />
         <i className="orb o1" /><i className="orb o2" /><i className="orb o3" /><i className="orb o4" /><i className="orb o5" />
         <div className="vignette" />
       </div>

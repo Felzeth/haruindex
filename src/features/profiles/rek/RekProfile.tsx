@@ -1,55 +1,33 @@
-import { useEffect, useRef, type ReactNode } from "react";
 import {
-  ArrowLeft, ArrowUpRight, AtSign, Brush, Clock3, Inbox, Palette,
+  ArrowLeft, ArrowUpRight, AtSign, Brush, Inbox,
 } from "lucide-react";
-import { NavLink } from "../../components/Navbar";
+import { NavLink } from "../../../components/layout/NavLink";
+import { Reveal } from "../../../components/ui/Reveal";
 import "./rek.css";
 
 const IG_PROFILE_URL = "https://www.instagram.com/thndon_jj02/";
 
 /**
- * Paste each uploaded artwork URL into `image`. Provider-hosted image URLs are
- * displayed directly, so the gallery does not rely on Instagram embeds.
+ * Each post links to Instagram. The artwork images are stored locally in
+ * public/images, so the gallery does not rely on outside image hosts.
  */
 const IG_POSTS = [
   {
     url: "https://www.instagram.com/p/DbpYBMnneY2/",
     caption: "latest piece",
-    image: "https://i.8upload.com/image/7ded6d39d1dbd5a9/762944111-17906155095463973-3432177598156920873-n.webp",
+    image: "/images/rek-1.webp",
   },
   {
     url: "https://www.instagram.com/p/DbSnhxKnXOH/",
     caption: "recent work",
-    image: "https://i.8upload.com/image/cae399f47712b5f4/755807190-17904834006463973-8646189362114773368-n.webp",
+    image: "/images/rek-2.webp",
   },
   {
     url: "https://www.instagram.com/p/DbODvHhHRSV/",
     caption: "recent work",
-    image: "https://i.8upload.com/image/3d5538c3aca5509a/754126892-17904575541463973-56773931806110149-n.webp",
+    image: "/images/rek-3.webp",
   },
 ];
-
-/* ---------------- tiny building blocks ---------------- */
-
-function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.classList.add("in"); return; }
-    const io = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { el.classList.add("in"); io.disconnect(); } },
-      { threshold: 0.12 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return (
-    <div ref={ref} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>
-      {children}
-    </div>
-  );
-}
 
 /* ---------------- data ---------------- */
 
@@ -71,7 +49,7 @@ const TOOLS = [
 
 export default function RekProfile() {
   return (
-    <div className="rek-profile">
+    <div className="rek-profile" id="top">
       <header className="nav">
         <nav className="nav-inner">
           <a className="nav-brand" href="/">haru<span>.team</span></a>
@@ -113,7 +91,7 @@ export default function RekProfile() {
             <h2>Gallery</h2>
             <p className="lede">
               Live from <a className="text-link" href={IG_PROFILE_URL} target="_blank" rel="noreferrer">@thndon_jj02</a> —
-              recent posts embedded right from Instagram.
+              recent posts, straight from the grid.
             </p>
           </Reveal>
 
